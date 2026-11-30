@@ -1,0 +1,8 @@
+{
+  "name": "Cambo-Go",
+  "description": "Cambo-Go is a Cambodia travel discovery agency website blending modern editorial clarity with classical Khmer architectural heritage to showcase popular landmarks and hidden gems across Cambodia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
