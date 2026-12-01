@@ -1,29 +1,166 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cambo-Go — Discover Cambodia's Landmarks & Hidden Gems</title>
-    <meta
-      name="description"
-      content="Cambo-Go is a Cambodia-based travel discovery website showcasing iconic temples, cultural heritage, pristine beaches, and lesser-known hidden gems across Cambodia."
-    />
-    <meta property="og:title" content="Cambo-Go — Discover Cambodia's Landmarks & Hidden Gems" />
-    <meta
-      property="og:description"
-      content="Explore curated destinations across Cambodia — from Angkor Wat and the Royal Palace to the Cardamom Mountains, Kampot, and hidden provincial treasures."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#F9F7F2] text-[#1C1B18] antialiased selection:bg-[#14533C] selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover Cambodia with Cambo-Go. Explore famous landmarks, quiet countryside, beaches, culture and hidden gems.">
+  <title>Cambo-Go | Discover Cambodia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Cambo-Go home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Cambo<span class="brand-accent">-Go</span></span>
+      </a>
+      <input class="menu-check" type="checkbox" id="menu-check" aria-label="Open navigation menu">
+      <label class="menu-button" for="menu-check" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="destinations.html">Explore Cambodia <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Your journey starts here</p>
+        <h1>Find your own<br><em>Cambodia.</em></h1>
+        <p class="hero-copy">From ancient wonders to quiet islands, discover the places and stories that make Cambodia unforgettable.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="destinations.html">Explore destinations <span aria-hidden="true">↗</span></a>
+          <a class="text-link light-link" href="about.html">Get to know us <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note"><span class="note-dot"></span> Made for curious travellers</div>
+      </div>
+      <div class="hero-side-label">KINGDOM OF CAMBODIA · 01</div>
+    </section>
+
+    <section class="search-section" aria-label="Find a destination">
+      <form class="quick-search container" action="destinations.html" method="get">
+        <div class="search-intro">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <div><strong>Where would you like to go?</strong><small>Search places, provinces or experiences</small></div>
+        </div>
+        <label class="search-field">
+          <span class="sr-only">Search destinations</span>
+          <input type="search" name="q" placeholder="Try “Kampot” or “beach”">
+        </label>
+        <button class="button button-dark" type="submit">Find a place <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="section intro-section">
+      <div class="container intro-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> A little closer to Cambodia</p>
+          <h2>More than a destination.<br><em>A feeling.</em></h2>
+        </div>
+        <div class="intro-copy">
+          <p>Cambo-Go helps you discover Cambodia beyond the usual route. Explore well-known landmarks, find quieter corners and get the essential details before you go.</p>
+          <a class="text-link" href="about.html">Discover our story <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="container category-row">
+        <a href="destinations.html?category=Historical" class="category-pill"><span>01</span> History & heritage <b>↗</b></a>
+        <a href="destinations.html?category=Natural" class="category-pill"><span>02</span> Nature escapes <b>↗</b></a>
+        <a href="destinations.html?category=Beaches" class="category-pill"><span>03</span> Islands & beaches <b>↗</b></a>
+        <a href="destinations.html?category=Adventure" class="category-pill"><span>04</span> Adventure <b>↗</b></a>
+      </div>
+    </section>
+
+    <section class="section featured-section">
+      <div class="container section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Places worth the journey</p>
+          <h2>Start with the <em>classics.</em></h2>
+        </div>
+        <a class="text-link desktop-link" href="destinations.html">View all destinations <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="container destination-grid home-grid">
+        <article class="destination-card card-tall">
+          <a class="card-image-link" href="destination.html?place=angkor-wat" aria-label="Explore Angkor Wat">
+            <img src="https://topmekongcruises.com/uploads/best_time_to_visit_siem_reap_1.jpg" alt="Angkor Wat temple reflected in water at sunrise" loading="lazy">
+            <span class="card-number">01 / 06</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="card-info"><div class="card-meta"><span>Siem Reap</span><span>History & heritage</span></div><h3><a href="destination.html?place=angkor-wat">Angkor Wat</a></h3><p>Discover the remarkable temple complex and its centuries of history.</p></div>
+        </article>
+        <article class="destination-card">
+          <a class="card-image-link" href="destination.html?place=koh-rong" aria-label="Explore Koh Rong">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Rong_-_Cambodia_(50925930302).jpg?width=1400" alt="Long beach and turquoise sea on Koh Rong" loading="lazy">
+            <span class="card-number">02 / 06</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="card-info"><div class="card-meta"><span>Sihanoukville</span><span>Beach</span></div><h3><a href="destination.html?place=koh-rong">Koh Rong</a></h3><p>Slow down beside clear water, soft sand and island scenery.</p></div>
+        </article>
+        <article class="destination-card">
+          <a class="card-image-link" href="destination.html?place=kampot" aria-label="Explore Kampot">
+            <img src="https://i0.wp.com/couplenomads.com/wp-content/uploads/2023/06/Kampot-Drone-Shot-River-Champa-Lodge.jpeg?fit=1600%2C900&ssl=1" alt="Kampot river surrounded by palms and green countryside" loading="lazy">
+            <span class="card-number">03 / 06</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="card-info"><div class="card-meta"><span>Kampot</span><span>Culture & nature</span></div><h3><a href="destination.html?place=kampot">Kampot</a></h3><p>Riverside calm, countryside views and a relaxed town atmosphere.</p></div>
+        </article>
+      </div>
+      <div class="container mobile-link-wrap"><a class="text-link" href="destinations.html">View all destinations <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <section class="section hidden-gems-section">
+      <div class="container gems-layout">
+        <div class="gems-copy">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Take the scenic route</p>
+          <h2>There is always<br>more to <em>discover.</em></h2>
+          <p>Look beyond the familiar and find a different side of the Kingdom: forest landscapes, countryside traditions and ancient places waiting to be explored.</p>
+          <a class="button button-outline-light" href="destinations.html">Find hidden gems <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gem-stack">
+          <a class="gem-card gem-card-main" href="destination.html?place=cardamom-mountains">
+            <img src="https://i0.wp.com/ictnews.org/wp-content/uploads/2025/09/Cardamom-Forest-Protection-Program-1.webp?fit=1200%2C667&quality=80&ssl=1" alt="Dense green forest in the Cardamom Mountains" loading="lazy">
+            <span><small>Nature · Koh Kong & beyond</small><strong>Cardamom Mountains</strong></span><b>↗</b>
+          </a>
+          <a class="gem-card" href="destination.html?place=battambang">
+            <img src="https://www.greeneratravel.com/userfiles/thumbs/620x400-sampov.jpg" alt="Green countryside and limestone hill near Battambang" loading="lazy">
+            <span><small>Countryside · Battambang</small><strong>Battambang</strong></span><b>↗</b>
+          </a>
+          <a class="gem-card" href="destination.html?place=preah-vihear">
+            <img src="https://napv.gov.kh/uploads/images/Gallery/Archaeological%20Site/Preah%20Vihear%20Gallery/gopura1/DJI_0931.JPG" alt="Preah Vihear temple complex surrounded by forest" loading="lazy">
+            <span><small>Heritage · Preah Vihear</small><strong>Preah Vihear Temple</strong></span><b>↗</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values-section">
+      <div class="container values-grid">
+        <div class="values-heading"><p class="eyebrow"><span class="eyebrow-line"></span> The Cambo-Go way</p><h2>Explore with<br><em>curiosity.</em></h2></div>
+        <div class="value-item"><span class="value-icon">✳</span><h3>Discover more</h3><p>Browse a mix of popular attractions and lesser-known places around Cambodia.</p></div>
+        <div class="value-item"><span class="value-icon">⌖</span><h3>Know before you go</h3><p>Find clear destination descriptions, locations, images and activity ideas in one place.</p></div>
+        <div class="value-item"><span class="value-icon">♡</span><h3>Travel your way</h3><p>Explore by category and location to find places that match your curiosity.</p></div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="container closing-inner"><div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Your next chapter</p><h2>Ready to see Cambodia<br><em>from a new angle?</em></h2></div><a class="button button-primary" href="destinations.html">Explore all places <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand brand-light" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Cambo<span class="brand-accent">-Go</span></span></a><p>Discover Cambodia, one meaningful journey at a time.</p></div>
+      <div class="footer-column"><h4>Explore</h4><a href="destinations.html">All destinations</a><a href="destinations.html?category=Historical">History & heritage</a><a href="destinations.html?category=Natural">Nature escapes</a></div>
+      <div class="footer-column"><h4>About</h4><a href="about.html">Our story</a><a href="contact.html">Contact us</a></div>
+      <div class="footer-column footer-contact"><h4>Get in touch</h4><a href="contact.html">Send an inquiry <span aria-hidden="true">↗</span></a><small>Phnom Penh, Cambodia</small></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span class="current-year">2026</span> Cambo-Go. Student website project.</span><span>Made with curiosity in Cambodia.</span></div>
+  </footer>
+</body>
 </html>
