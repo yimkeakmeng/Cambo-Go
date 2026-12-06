@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Us | Cambo-Go</title>
+    <meta
+      name="description"
+      content="Cambo-Go: tours, destinations and experiences across Cambodia."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Shared navigation (same on every page) -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav" aria-label="Main">
+          <a class="logo" href="index.html">Cambo<span>-Go</span></a>
+          <input
+            type="checkbox"
+            id="nav-toggle"
+            aria-label="Toggle menu"
+          /><label class="burger" for="nav-toggle">&#9776;</label>
+          <ul>
+            <li><a class="link" href="index.html">Home</a></li>
+            <li><a class="link" href="destinations.html">Destinations</a></li>
+            <li><a class="link" href="tours.html">Tours & Packages</a></li>
+            <li><a class="link" href="experiences.html">Experiences</a></li>
+            <li><a class="link" href="about.html">About Us</a></li>
+            <li>
+              <a class="link active" href="contact.html" aria-current="page"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero img-phnom-penh">
+        <div class="container">
+          <h1>Contact Us</h1>
+          <p>Tell us about your trip. We reply within one working day.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="contact-grid">
+            <form
+              action="mailto:hello@cambo-go.com"
+              method="post"
+              enctype="text/plain"
+            >
+              <label for="name"
+                >Name<input id="name" name="name" type="text" required
+              /></label>
+              <label for="email"
+                >Email<input id="email" name="email" type="email" required
+              /></label>
+              <label for="subject"
+                >Subject<input id="subject" name="subject" type="text" required
+              /></label>
+              <label for="message"
+                >Message<textarea
+                  id="message"
+                  name="message"
+                  rows="6"
+                  required
+                ></textarea>
+              </label>
+              <button class="btn" type="submit">Send message</button>
+            </form>
+            <aside class="info">
+              <h3>Visit or call us</h3>
+              <p>Street 240, Phnom Penh, Cambodia</p>
+              <p>+855 23 000 000</p>
+              <p><a href="mailto:hello@cambo-go.com">hello@cambo-go.com</a></p>
+              <p>Open Monday to Saturday, 8:00 to 18:00</p>
+              <h3>Follow us</h3>
+              <p>
+                <a href="#">Facebook</a> &middot;
+                <a href="#">Instagram</a> &middot; <a href="#">TikTok</a>
+              </p>
+            </aside>
+          </div>
+          <iframe
+            class="map"
+            title="Map of Cambodia"
+            loading="lazy"
+            src="https://www.google.com/maps?q=Cambodia&amp;z=6&amp;output=embed"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+    <!-- Shared footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="logo" href="index.html">Cambo<span>-Go</span></a>
+            <p class="footer-intro">
+              Helping travelers explore Cambodia and create memories that last.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="destinations.html">Destinations</a></li>
+              <li><a href="tours.html">Tours &amp; Packages</a></li>
+              <li><a href="experiences.html">Experiences</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>Street 240, Phnom Penh, Cambodia</li>
+              <li>+855 23 000 000</li>
+              <li>hello@cambo-go.com</li>
+              <li>
+                <a href="#">Facebook</a> &middot;
+                <a href="#">Instagram</a> &middot; <a href="#">TikTok</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="copy">
+          &copy; 2026 Cambo-Go. All rights reserved. Photos: Wikimedia Commons
+          contributors, used under Creative Commons licenses.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

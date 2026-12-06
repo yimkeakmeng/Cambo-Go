@@ -1,0 +1,695 @@
+/* 1. TOKENS: green, beige, white, warm orange */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;700&display=swap");
+:root {
+  --green: #1f4d3a;
+  --green-light: #2f6b4f;
+  --sand: #f3ead8;
+  --sand-dark: #e3d3b4;
+  --white: #fff;
+  --orange: #c4530f;
+  --ink: #22302a;
+  --muted: #5b665f;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(31, 77, 58, 0.14);
+  --font-head: "Fraunces", Georgia, serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+}
+
+/* 2. BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.65;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  color: var(--green);
+}
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 800;
+}
+h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+h3 {
+  font-size: 1.3rem;
+}
+a {
+  color: inherit;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* Photo blocks: real photo from /images, gradient shows if file is missing */
+.ph {
+  background:
+    var(--img) center/cover no-repeat,
+    linear-gradient(135deg, #3f7a5a, #d8c39a);
+  background-color: var(--green-light);
+}
+
+/* 3. LAYOUT */
+.container {
+  width: min(1140px, 92%);
+  margin-inline: auto;
+}
+.footer-intro {
+  margin-top: 0.8rem;
+}
+.section-copy {
+  margin: 1rem 0;
+}
+.quote-copy {
+  margin-top: 0.6rem;
+}
+.section-actions {
+  margin-top: 2rem;
+}
+.section {
+  padding: 5rem 0;
+}
+.section.sand {
+  background: var(--sand);
+}
+.section-head {
+  max-width: 640px;
+  margin-bottom: 2.5rem;
+}
+.section-head p {
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+.grid {
+  display: grid;
+  gap: 1.6rem;
+}
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* 4. NAVIGATION (checkbox toggle = no JavaScript) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--sand-dark);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.logo {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--green);
+  text-decoration: none;
+}
+.logo span {
+  color: var(--orange);
+}
+.nav ul {
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+  align-items: center;
+}
+.nav a.link {
+  padding: 0.5rem 0.9rem;
+  border-radius: 99px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.nav a.link:hover {
+  background: var(--sand);
+}
+.nav a.active {
+  background: var(--green);
+  color: var(--white);
+}
+#nav-toggle,
+.burger {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 99px;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--orange);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  background: #a9440a;
+}
+.btn.outline {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+.btn.outline:hover {
+  background: var(--white);
+  color: var(--green);
+}
+.btn.small {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* 5. HERO */
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  background:
+    linear-gradient(100deg, rgba(18, 48, 36, 0.88) 25%, rgba(18, 48, 36, 0.25)),
+    var(--img) center/cover,
+    linear-gradient(135deg, #1f4d3a, #c4530f);
+}
+.hero h1 {
+  color: var(--white);
+  max-width: 12ch;
+}
+.hero p {
+  max-width: 50ch;
+  margin: 1.2rem 0 2rem;
+  font-size: 1.15rem;
+}
+.hero .actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.page-hero {
+  min-height: 44vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 4rem 0 3rem;
+  color: var(--white);
+  background:
+    linear-gradient(0deg, rgba(18, 48, 36, 0.9), rgba(18, 48, 36, 0.35)),
+    var(--img) center/cover,
+    linear-gradient(135deg, #1f4d3a, #c4530f);
+}
+.page-hero h1 {
+  color: var(--white);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+.page-hero p {
+  max-width: 55ch;
+  margin-top: 0.6rem;
+}
+
+/* 6. CARDS. Signature shape: the arch-topped photo, inspired by Angkor's gateways */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.card .ph {
+  aspect-ratio: 4/3;
+}
+.card.arch .ph {
+  aspect-ratio: 3/3.2;
+  border-radius: 999px 999px 0 0;
+}
+.card-body {
+  padding: 1.3rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+.card-body p {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+.card-body .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.meta {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--green-light);
+}
+.price {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  color: var(--orange);
+  font-weight: 800;
+}
+.tag {
+  align-self: flex-start;
+  background: var(--sand);
+  color: var(--green);
+  padding: 0.15rem 0.8rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+/* Destination rows (alternate image side) */
+.dest {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+.dest:nth-child(even) .ph {
+  order: 2;
+}
+.dest .ph {
+  aspect-ratio: 4/3.4;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+}
+.dest ul {
+  margin: 0.8rem 0 1.4rem 1.2rem;
+  color: var(--muted);
+}
+.dest .meta {
+  margin-bottom: 0.4rem;
+}
+
+/* Experience tiles: text laid over image */
+.tile {
+  position: relative;
+  min-height: 340px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  color: var(--white);
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(18, 48, 36, 0.9), transparent 65%);
+}
+.tile .ph {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.5s;
+}
+.tile:hover .ph {
+  transform: scale(1.06);
+}
+.tile div.txt {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem;
+}
+.tile h3 {
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.tile.wide {
+  grid-column: span 2;
+}
+
+/* 7. SECTIONS */
+.feature {
+  text-align: center;
+  padding: 1.5rem;
+}
+.feature .icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+.feature p {
+  color: var(--muted);
+}
+.quote {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  border-left: 6px solid var(--orange);
+  box-shadow: var(--shadow);
+}
+.quote p {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+.quote small {
+  color: var(--muted);
+}
+.cta {
+  background: linear-gradient(120deg, var(--green), var(--green-light));
+  color: var(--white);
+  text-align: center;
+  padding: 4.5rem 1rem;
+}
+.cta h2 {
+  color: var(--white);
+  margin-bottom: 0.8rem;
+}
+.cta p {
+  max-width: 52ch;
+  margin: 0 auto 1.8rem;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.split .ph {
+  aspect-ratio: 4/4.4;
+  border-radius: 999px 999px var(--radius) var(--radius);
+}
+.values {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+.values li {
+  background: var(--sand);
+  padding: 1rem 1.3rem;
+  border-radius: var(--radius);
+}
+.values strong {
+  color: var(--green);
+}
+
+/* 8. FORMS & MAP */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+}
+form {
+  display: grid;
+  gap: 1.1rem;
+}
+label {
+  font-weight: 700;
+  display: grid;
+  gap: 0.35rem;
+}
+input,
+textarea {
+  font: inherit;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--sand-dark);
+  border-radius: 12px;
+  background: var(--white);
+}
+input:focus,
+textarea:focus {
+  border-color: var(--green-light);
+  outline: none;
+}
+.info {
+  background: var(--sand);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.info a {
+  color: var(--green);
+  font-weight: 700;
+}
+.map {
+  margin-top: 3rem;
+  border: 0;
+  width: 100%;
+  height: 380px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* 9. FOOTER */
+.site-footer {
+  background: #163a2b;
+  color: #dfe8e2;
+  padding: 4rem 0 1.5rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 2rem;
+}
+.site-footer h3 {
+  color: var(--white);
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+.site-footer .logo {
+  color: var(--white);
+}
+.site-footer ul {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+.site-footer a {
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: var(--sand-dark);
+  text-decoration: underline;
+}
+.copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* 10. RESPONSIVE */
+@media (max-width: 960px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .burger {
+    display: block;
+    cursor: pointer;
+    font-size: 1.8rem;
+    color: var(--green);
+  }
+  .nav ul {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    padding: 1rem;
+    border-bottom: 1px solid var(--sand-dark);
+  }
+  #nav-toggle:checked ~ ul {
+    display: flex;
+  }
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .footer-grid,
+  .dest {
+    grid-template-columns: 1fr;
+  }
+  .dest:nth-child(even) .ph {
+    order: 0;
+  }
+  .tile.wide {
+    grid-column: auto;
+  }
+  .section {
+    padding: 3.5rem 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== IMAGE LIBRARY =====
+   All photos load from Wikimedia Commons. To use your own photo, replace the url(...) with e.g. url('../images/hero.jpg')
+   (images/ folder, path relative to this CSS file). */
+.img-hero {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/Angkor_Wat_with_its_reflection.jpg?width=1400");}
+.img-siem-reap {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/Angkor_Wat.jpg?width=1400");}
+.img-angkor-wat-sunrise {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/Angkor_Wat.jpg?width=1400");}
+.img-temple {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/Angkor_Wat_W-Seite.jpg?width=1400");}
+.img-mondulkiri {--img: url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwP0v_j3Ubr_QKtiWUdQKicyQABAaI8w5WVEbw84kggb7gE1QNpE0beTC8sU-g7PCIkGzhpg16KWM09db6wJqJNsPFvO1g30GfTvu62rqT5Vq__X8lNO7ZD84UidXKlSVRzscwuIvxuPmTm09rjb3_u0dnrONmE5XWs42Tz3datkttipU_BGHHQ3TA/s1360/11.webp?width=1400");}
+.img-trek {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/BusraStufe1.jpg?width=1400");}
+.img-sihanoukville {--img: url("https://ak-d.tripcdn.com/images/1mi0y224x99i3bt24FD28_Q90.jpg?proc=source/trip?width=1400");}
+.img-island {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/Lazy_Beach%2C_Koh_Rong_Sanloem.jpg?width=1400");}
+.img-kampot {--img: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS8ePiY_EgmLsEWQ06daYO2KoiAsGQkAHLXSJgnDMZhZDyVODjH53inQ54&s=10?width=1400");}
+.img-phnom-penh {--img: url("https://www.novotelphnompenhbkk1.com/wp-content/uploads/sites/53/2025/02/Things-to-do-in-Phnom-Penh.jpg?width=1400");}
+.img-culture {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/Palais_Royal_de_Phnom_Penh_%2818%29.jpg?width=1400");}
+.img-battambang {--img: url("https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/2abd49cb7c63a049d72bba69423afd9f1adebc8bc1c892da3b44e66100244ac0.jpg?width=1400");}
+.img-food {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/2016_Kampot%2C_Old_Market_Street%2C_Domy-sklepy_%2801%29.jpg?width=1400");}
+.img-logo {--img: url("logo.png");}
+/* ===== DESTINATIONS PAGE: province sections and detail cards ===== */
+.chips {
+  background: var(--sand);
+  position: sticky;
+  top: 72px;
+  z-index: 40;
+  border-bottom: 1px solid var(--sand-dark);
+}
+.chips .container {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.7rem 0;
+}
+.chips a {
+  white-space: nowrap;
+  padding: 0.35rem 1rem;
+  border-radius: 99px;
+  background: var(--white);
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.chips a:hover {
+  background: var(--green);
+  color: var(--white);
+}
+.province {
+  padding: 4.5rem 0;
+  scroll-margin-top: 130px;
+}
+.province.sand {
+  background: var(--sand);
+}
+.province-head {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+.province-head .ph {
+  aspect-ratio: 4/3;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+}
+.province-head h2 {
+  margin-bottom: 0.4rem;
+}
+.province-head .intro {
+  margin: 0.8rem 0 1.4rem;
+  color: var(--muted);
+}
+.spot {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: var(--shadow);
+  border-top: 6px solid var(--orange);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.spot dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.8rem;
+  font-size: 0.92rem;
+}
+.spot dt {
+  font-weight: 700;
+  color: var(--green);
+}
+.spot dd {
+  color: var(--muted);
+}
+.spot .tip {
+  margin-top: auto;
+  background: var(--sand);
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+}
+@media (max-width: 960px) {
+  .province-head {
+    grid-template-columns: 1fr;
+  }
+}
