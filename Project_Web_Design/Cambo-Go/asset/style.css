@@ -112,7 +112,6 @@ img {
   grid-template-columns: repeat(4, 1fr);
 }
 
-/* 4. NAVIGATION (checkbox toggle = no JavaScript) */
 .site-header {
   position: sticky;
   top: 0;
@@ -201,6 +200,8 @@ img {
 .hero {
   min-height: 88vh;
   display: flex;
+
+  
   align-items: center;
   color: var(--white);
   background:
@@ -524,8 +525,32 @@ textarea:focus {
   font-size: 0.9rem;
   text-align: center;
 }
+button.btn { border: 0; cursor: pointer; font: inherit; }
 
-/* 10. RESPONSIVE */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay[hidden] { display: none; }
+
+.modal-box {
+  position: relative; background: #fff;
+  width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+  padding: 1.5rem; border-radius: 12px;
+}
+.modal-close {
+  position: absolute; top: 0.5rem; right: 0.75rem;
+  background: none; border: 0; font-size: 1.75rem; cursor: pointer;
+}
+.modal-box label { display: block; margin-bottom: 0.75rem; font-weight: 600; }
+.modal-box input, .modal-box textarea {
+  display: block; width: 100%; margin-top: 0.25rem;
+  padding: 0.5rem; font: inherit; box-sizing: border-box;
+}
+
+
 @media (max-width: 960px) {
   .grid-3,
   .grid-4 {
@@ -584,9 +609,7 @@ textarea:focus {
   }
 }
 
-/* ===== IMAGE LIBRARY =====
-   All photos load from Wikimedia Commons. To use your own photo, replace the url(...) with e.g. url('../images/hero.jpg')
-   (images/ folder, path relative to this CSS file). */
+/* image */
 .img-hero {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/Angkor_Wat_with_its_reflection.jpg?width=1400");}
 .img-siem-reap {--img: url("https://commons.wikimedia.org/wiki/Special:FilePath/Angkor_Wat.jpg?width=1400");}
 .img-angkor-wat-sunrise {--img: url("https://necvlggenujydiokngfg.supabase.co/storage/v1/object/public/nomadays-images/photos/b54833bc-d1b3-4a2d-a82c-8a354fc363d8/content/9883fa2f-cdc9-49ff-bd44-3ac2482792c3/f7f4db51-760f-4e29-955a-0c9795400d8c.jpg?width=1400");}
@@ -601,7 +624,7 @@ textarea:focus {
 .img-battambang {--img: url("https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/2abd49cb7c63a049d72bba69423afd9f1adebc8bc1c892da3b44e66100244ac0.jpg?width=1400");}
 .img-food {--img: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-g8TtnOANKx6eGWLpRQMQiASOq2Pgbe7WR8vtte2KfA&s=10?width=1400");}
 .img-logo {--img: url("logo.png");}
-/* ===== DESTINATIONS PAGE: province sections and detail cards ===== */
+
 .chips {
   background: var(--sand);
   position: sticky;
